@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arithmetic Operators</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f4f4;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .container {
+            width: 420px;
+            max-width: 100%;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 14px;
+            border: 1px solid #e5e5e5;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+        }
+
+        h2 {
+            text-align: center;
+            color: #222222;
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            color: #444444;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d5d5d5;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #333333;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #222222;
+            color: white;
+            border: 1px solid #222222;
+            border-radius: 7px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ffffff;
+            color: #222222;
+        }
+
+        #result {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f4f4f4;
+            border: 1px solid #e0e0e0;
+            border-radius: 7px;
+            color: #222222;
+            font-size: 15px;
+            font-weight: 600;
+            text-align: center;
+            min-height: 48px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Arithmetic Operators</h2>
+
+        <label for="num1">Enter first number</label>
+        <input type="number" id="num1" placeholder="Enter first number">
+
+        <label for="num2">Enter second number</label>
+        <input type="number" id="num2" placeholder="Enter second number">
+
+        <button type="button" onclick="calculate('add')">Add (+)</button>
+        <button type="button" onclick="calculate('subtract')">Subtract (-)</button>
+        <button type="button" onclick="calculate('multiply')">Multiply (*)</button>
+        <button type="button" onclick="calculate('divide')">Divide (/)</button>
+
+        <p id="result">Result will appear here</p>
+
+    </div>
+
+    <script>
+
+        function calculate(operation) {
+
+            const input1 = document.getElementById("num1").value;
+            const input2 = document.getElementById("num2").value;
+
+            const resultBox = document.getElementById("result");
+
+            if (input1.trim() === "" || input2.trim() === "") {
+                resultBox.innerText = "Please enter both numbers";
+                return;
+            }
+
+            const num1 = Number(input1);
+            const num2 = Number(input2);
+
+            let result;
+
+            switch (operation) {
+
+                case "add":
+                    result = num1 + num2;
+                    break;
+
+                case "subtract":
+                    result = num1 - num2;
+                    break;
+
+                case "multiply":
+                    result = num1 * num2;
+                    break;
+
+                case "divide":
+                    if (num2 === 0) {
+                        resultBox.innerText = "Cannot divide by zero";
+                        return;
+                    }
+                    result = num1 / num2;
+                    break;
+            }
+
+            resultBox.innerText = "Result: " + result;
+        }
+
+    </script>
+
+</body>
+</html>
+```
